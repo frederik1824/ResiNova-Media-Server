@@ -115,11 +115,9 @@ const upload = multer({
 app.post('/upload', upload.single('photo'), (req, res) => {
     if (!req.file) return res.status(400).json({ error: 'No se envió ninguna foto' });
 
-    // Generamos la URL dinámica basada en la petición
-    // Esto permite que funcione con localhost, IP o Dominio HTTPS automáticamente
-    const protocol = req.headers['x-forwarded-proto'] || req.protocol;
-    const host = req.get('host');
-    const fileUrl = `${protocol}://${host}/uploads/${req.file.filename}`;
+    // Forzamos el uso del dominio HTTPS para las imágenes
+    const fileUrl = `https://api.devsdesign.cloud/uploads/${req.file.filename}`;
+    console.log(`📸 Foto subida: ${fileUrl}`);
     
     res.json({ url: fileUrl });
 });
